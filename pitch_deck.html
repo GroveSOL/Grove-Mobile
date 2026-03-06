@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GROVE — Solana Mobile Hackathon Pitch Deck</title>
+    <style>
+      :root {
+        --bg: #05060a;
+        --panel: #0b0f17;
+        --panel-2: #11182a;
+        --text: #e9f0ff;
+        --muted: #9bb0d3;
+        --green: #3ee089;
+        --blue: #4e9dff;
+        --pink: #a067ff;
+        --line: #1f2b43;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 20% -10%, #1a2340 0%, #090c14 35%, #05060a 70%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          Apple Color Emoji, Segoe UI Emoji;
+        height: 100%;
+      }
+
+      .deck {
+        height: 100vh;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+      }
+
+      .slide {
+        min-height: 100vh;
+        scroll-snap-align: start;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 20px;
+        padding: 44px 56px 32px;
+        border-bottom: 1px solid #0d1422;
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .slide-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        font-size: 24px;
+        color: var(--green);
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: clamp(18px, 2.2vw, 28px);
+        line-height: 1.3;
+        max-width: 980px;
+      }
+
+      .content {
+        display: grid;
+        align-content: start;
+        gap: 18px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        background: linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .card h4 {
+        margin: 0;
+        font-size: 18px;
+        color: #d6e2ff;
+      }
+
+      .card p,
+      .card li,
+      .metric-label,
+      .meta {
+        color: var(--muted);
+      }
+
+      ul,
+      ol {
+        padding-left: 22px;
+        display: grid;
+        gap: 8px;
+        font-size: 22px;
+        line-height: 1.35;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric {
+        background: #081019;
+        border: 1px solid #1f344c;
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .metric-number {
+        font-size: clamp(28px, 3vw, 44px);
+        font-weight: 700;
+        color: #c8f8dc;
+        letter-spacing: -0.03em;
+      }
+
+      .metric-label {
+        margin-top: 6px;
+        font-size: 14px;
+      }
+
+      .step {
+        display: grid;
+        gap: 8px;
+      }
+
+      .step-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #14223f;
+        border: 1px solid #2b4372;
+        color: #c3d8ff;
+        font-weight: 700;
+      }
+
+      .step h4 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .phase {
+        padding: 14px;
+        border-radius: 12px;
+        background: #0a1322;
+        border: 1px solid #1c2e4e;
+      }
+
+      .phase .when {
+        color: #7bb3ff;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+
+      .phase .what {
+        font-size: 15px;
+        color: #d9e6ff;
+      }
+
+      .cta-links {
+        display: grid;
+        grid-template-columns: 2fr 2fr 2fr;
+        gap: 14px;
+      }
+
+      .qr {
+        margin-top: 10px;
+        width: 120px;
+        height: 120px;
+        border: 1px dashed #4c6ca6;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #8fb2ef;
+        font-size: 12px;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #101a2d;
+        padding-top: 12px;
+        color: #6f89b4;
+        font-size: 13px;
+      }
+
+      .highlight {
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .big-quote {
+        font-size: clamp(30px, 4vw, 54px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      @media (max-width: 980px) {
+        .slide {
+          padding: 28px 22px;
+        }
+
+        .two-col,
+        .three-col,
+        .metric-grid,
+        .timeline,
+        .cta-links {
+          grid-template-columns: 1fr;
+        }
+
+        ul,
+        ol {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <section class="slide" id="slide-1">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 1 / The Hook</span>
+          <span class="meta">GROVE · Monolith 2026</span>
+        </div>
+        <div class="content">
+          <h1>Most habit apps die in 14 days.<br />GROVE makes quitting cost money.</h1>
+          <p class="subtitle">
+            A mobile-first commitment app where users stake SOL/USDC on goals, pod-verify progress, and earn SKR for consistency.
+          </p>
+          <div class="card">
+            <h4>Why this is new</h4>
+            <p>
+              We turn behavior change into an on-chain commitment loop: <span class="highlight">stake → prove → verify → settle</span>.
+              No streak theater. Real accountability.
+            </p>
+          </div>
+        </div>
+        <div class="footer"><span>Tagline: On-chain commitment, not another tracker</span><span>1</span></div>
+      </section>
+
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 2 / The Problem</span>
+          <span class="meta">Why now</span>
+        </div>
+        <div class="content">
+          <h2>Motivation apps fail because there is no downside to failure.</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Behavior gap</h4>
+              <ul>
+                <li>Reminders are easy to ignore.</li>
+                <li>Users churn when motivation dips.</li>
+                <li>“Streaks” are emotional, not enforceable.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>What we observe in beta</h4>
+              <ul>
+                <li>Users follow through more when money is at risk.</li>
+                <li>Pod visibility creates social pressure to finish.</li>
+                <li>Reward upside (SKR) increases consistency.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="meta">Data note: add external habit-app churn citation + beta event chart in final export.</p>
+        </div>
+        <div class="footer"><span>If the problem is weak, the pitch dies</span><span>2</span></div>
+      </section>
+
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 3 / Value Prop</span>
+          <span class="meta">One-line clarity</span>
+        </div>
+        <div class="content">
+          <h2>“Stake your goal. Your pod verifies it. Earn SKR if you finish.”</h2>
+          <div class="three-col">
+            <article class="card">
+              <h4>For users</h4>
+              <p>Turn “I should” into “I will” with real accountability.</p>
+            </article>
+            <article class="card">
+              <h4>For pods</h4>
+              <p>Shared verification creates social momentum and trust.</p>
+            </article>
+            <article class="card">
+              <h4>For ecosystem</h4>
+              <p>Daily mobile usage + meaningful SKR utility loop.</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer"><span>Clear utility in one sentence</span><span>3</span></div>
+      </section>
+
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 4 / How It Works</span>
+          <span class="meta">No jargon</span>
+        </div>
+        <div class="content">
+          <h2>3-step mobile loop</h2>
+          <div class="three-col">
+            <div class="card step">
+              <span class="step-num">1</span>
+              <h4>Stake a commitment</h4>
+              <p>Set habit + duration, stake SOL/USDC, invite your pod.</p>
+            </div>
+            <div class="card step">
+              <span class="step-num">2</span>
+              <h4>Check in with proof</h4>
+              <p>Upload photo/video. Pod verifies in-app with a quick vote.</p>
+            </div>
+            <div class="card step">
+              <span class="step-num">3</span>
+              <h4>Settle automatically</h4>
+              <p>Complete = stake back + SKR. Miss = slash to pod/charity.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Connect wallet → do thing → get result</span><span>4</span></div>
+      </section>
+
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 5 / Demo</span>
+          <span class="meta">20–30 seconds</span>
+        </div>
+        <div class="content">
+          <h2>Demo storyboard (phone screen recording)</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Clip timeline</h4>
+              <ol>
+                <li>00:00–00:08 — create commitment + stake amount.</li>
+                <li>00:08–00:17 — submit proof + pod approval notifications.</li>
+                <li>00:17–00:28 — completion settlement + SKR reward screen.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <h4>“Wow moment”</h4>
+              <p class="big-quote">Real-time: “Pod verified ✅ — reward unlocked in SKR”</p>
+              <p class="meta">Embed phone capture here before final submission.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>No transitions, no music—just product truth</span><span>5</span></div>
+      </section>
+
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 6 / Market</span>
+          <span class="meta">Specific intersection</span>
+        </div>
+        <div class="content">
+          <h2>Our first wedge: Seeker users who already behave on-chain daily.</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Who exactly</h4>
+              <ul>
+                <li>Solana-native mobile users with wallet habits.</li>
+                <li>Builders/traders/gamers seeking discipline systems.</li>
+                <li>Friend groups that want accountability pods (3–5).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Market proof placeholders</h4>
+              <ul>
+                <li>[Insert Seeker user base / Solana Mobile growth source]</li>
+                <li>[Insert stablecoin/Solana consumer trend source]</li>
+                <li>[Insert beta-to-active conversion benchmark]</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>No fake TAM math—specific user intersection only</span><span>6</span></div>
+      </section>
+
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 7 / Business Model</span>
+          <span class="meta">Simple value capture</span>
+        </div>
+        <div class="content">
+          <h2>We monetize commitment outcomes, not attention.</h2>
+          <div class="three-col">
+            <div class="card">
+              <h4>Revenue rail</h4>
+              <p>Protocol fee on slashed stakes (e.g., 1%)</p>
+            </div>
+            <div class="card">
+              <h4>Incentive loop</h4>
+              <p>Revenue can fund SKR buybacks for user rewards</p>
+            </div>
+            <div class="card">
+              <h4>Continuity</h4>
+              <p>Recurring commitments create repeat engagement + recurring fee events</p>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Unit economics placeholders</h4>
+            <p>[Add avg stake, miss-rate, fee yield, and break-even month assumptions]</p>
+          </div>
+        </div>
+        <div class="footer"><span>Business, not just features</span><span>7</span></div>
+      </section>
+
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 8 / Traction</span>
+          <span class="meta">What happened with real users</span>
+        </div>
+        <div class="content">
+          <h2>Early signal: accountability with stake changes behavior.</h2>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-number">100+</div>
+              <div class="metric-label">Beta testers onboarded</div>
+            </div>
+            <div class="metric">
+              <div class="metric-number">Live</div>
+              <div class="metric-label">Android app flow under active iteration</div>
+            </div>
+            <div class="metric">
+              <div class="metric-number">E2E</div>
+              <div class="metric-label">Commit → verify → settle loop implemented</div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Chart placeholders to add before final judging export</h4>
+            <p>[Weekly active beta users] · [Check-in completion rate] · [7-day return rate]</p>
+          </div>
+        </div>
+        <div class="footer"><span>Traction beats “we built X”</span><span>8</span></div>
+      </section>
+
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 9 / Roadmap</span>
+          <span class="meta">Q1 2026 onward</span>
+        </div>
+        <div class="content">
+          <h2>Execution plan with dated milestones</h2>
+          <div class="timeline">
+            <div class="phase">
+              <div class="when">Q1 2026 (Now)</div>
+              <div class="what">Beta testing 100+ users, core loop validation, demo submission.</div>
+            </div>
+            <div class="phase">
+              <div class="when">Q2 2026</div>
+              <div class="what">Improve activation + retention, harden payout reliability, ship dApp Store build.</div>
+            </div>
+            <div class="phase">
+              <div class="when">Q3 2026</div>
+              <div class="what">Expand pod features, add streak challenges, launch referral loops.</div>
+            </div>
+            <div class="phase">
+              <div class="when">Q4 2026</div>
+              <div class="what">Scale partnerships, optimize economics, publish impact/retention report.</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Dates prove planning discipline</span><span>9</span></div>
+      </section>
+
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 10 / Team</span>
+          <span class="meta">Minimal version</span>
+        </div>
+        <div class="content">
+          <h2>Small team, fast shipping, clear domain fit.</h2>
+          <div class="card">
+            <h4>Why this team can win</h4>
+            <ul>
+              <li>Built and shipped a mobile-first Solana dApp during Monolith sprint constraints.</li>
+              <li>Combines product execution + on-chain implementation + growth iteration in one loop.</li>
+              <li>Operates with user-feedback velocity: beta feedback → ship → measure → iterate.</li>
+            </ul>
+          </div>
+          <p class="meta">Optional: add names/headshots if you want a personalized final version.</p>
+        </div>
+        <div class="footer"><span>Credibility from execution, not org chart</span><span>10</span></div>
+      </section>
+
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <span class="slide-tag">Slide 11 / Call to Action</span>
+          <span class="meta">Make the next step easy</span>
+        </div>
+        <div class="content">
+          <h2>Try GROVE. See accountability become action.</h2>
+          <div class="cta-links">
+            <div class="card">
+              <h4>GitHub Repo</h4>
+              <p>[INSERT REPO URL]</p>
+              <div class="qr">[QR HERE]</div>
+            </div>
+            <div class="card">
+              <h4>Android APK</h4>
+              <p>[INSERT APK LINK]</p>
+              <div class="qr">[QR HERE]</div>
+            </div>
+            <div class="card">
+              <h4>Contact</h4>
+              <p>[INSERT X / Telegram / Calendly]</p>
+              <div class="qr">[QR HERE]</div>
+            </div>
+          </div>
+          <p class="subtitle">GROVE turns “I should” into “I will” with on-chain commitment.</p>
+        </div>
+        <div class="footer"><span>Thank you — Monolith 2026</span><span>11</span></div>
+      </section>
+    </main>
+  </body>
+</html>
