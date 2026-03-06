@@ -60,6 +60,7 @@ yarn-error.log*
 
 # Supabase
 .supabase/
+supabase/.temp/
 
 # Misc
 *.pem
